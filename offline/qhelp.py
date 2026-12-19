@@ -133,3 +133,78 @@ def shake(t, s, d=0.5, amp=10):
     if t < s or t > s + d: return 0.0
     k = (t - s) / d
     return math.sin(k * 40) * amp * (1 - k)
+
+
+def stamp_mark(ctx, x, y, txt, t, ts, col=RED, rot=-0.18, size=46, sub=None):
+    """Stempel, der bei ts aufschlägt."""
+    if t < ts: return
+    s = 1.8 - 0.8 * ease((t - ts) / 0.22)
+    a = 0.9 * ease((t - ts) / 0.15)
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s)
+    font(ctx, size, True); w = ctx.text_extents(txt)[4] + 60
+    h = size * (2.2 if sub else 1.6)
+    rrect(ctx, -w / 2, -h / 2, w, h, 14); setc(ctx, col, a); ctx.set_line_width(8); ctx.stroke()
+    text(ctx, txt, 0, size * 0.36 - (size * 0.3 if sub else 0), size, col, a, bold=True, align='center')
+    if sub: text(ctx, sub, 0, size * 0.85, size * 0.5, col, a, bold=True, align='center', spacing=3)
+    ctx.restore()
+
+
+def hbars(ctx, x, y, items, times, t, col, title=None, lab_w=330, bar_w=520, step=92, a=1.0):
+    """Waagrechte Balken (Werte in %, negativ = Rückgang). times: Startzeit je Balken."""
+    if title: text(ctx, title, x, y - 30, 28, GRAY, a * appear(t, times[0] - 0.4, 0.4))
+    for k, ((lab, v), tk) in enumerate(zip(items, times)):
+        yy = y + k * step
+        aa = appear(t, tk - 0.2, 0.3) * a
+        if aa <= 0: continue
+        text(ctx, lab, x, yy + 34, 32, '#e8edf3', aa, bold=True)
+        p = ease((t - tk) / 0.9)
+        w = bar_w * abs(v) / 100 * p
+        cc = col(v) if callable(col) else col
+        rrect(ctx, x + lab_w, yy + 8, max(w, 2), 36, 9); setc(ctx, cc, 0.9 * aa); ctx.fill()
+        if p > 0.05:
+            sg = '+' if v > 0 else '−'
+            text(ctx, f'{sg}{abs(v) * p:.0f} %', x + lab_w + w + 16, yy + 38, 30, cc, aa, bold=True)
+
+
+def linechart(ctx, x0, y0, x1, y1, data, prog, col, title=None, l0='', l1='', ymax=None, a=1.0, mark=None):
+    """Liniendiagramm; prog 0..1 = wie weit gezeichnet."""
+    if a <= 0: return
+    ymax = ymax or max(data) * 1.15
+    if title: text(ctx, title, x0, y0 - 30, 28, GRAY, a)
+    for k in range(1, 5):
+        yy = y1 - (y1 - y0) * k / 4.4
+        seg(ctx, x0, yy, x1, yy, '#262d3a', a, 2, cairo.LINE_CAP_BUTT)
+    seg(ctx, x0, y1, x1, y1, LINE, a, 3, cairo.LINE_CAP_BUTT)
+    text(ctx, l0, x0, y1 + 44, 26, GRAY, a)
+    text(ctx, l1, x1, y1 + 44, 26, GRAY, a * clamp(prog * 3 - 2), align='right')
+    px = lambda i: x0 + (x1 - x0) * i / (len(data) - 1)
+    py = lambda v: y1 - (y1 - y0) * v / ymax
+    if mark is not None:
+        ctx.set_dash([10, 8]); seg(ctx, px(mark), y0, px(mark), y1, AMBER, 0.7 * a, 3, cairo.LINE_CAP_BUTT); ctx.set_dash([])
+    pr = clamp(prog) * (len(data) - 1)
+    n = int(pr); fr = pr - n
+    pts = [(px(i), py(data[i])) for i in range(n + 1)]
+    if n < len(data) - 1:
+        pts.append((px(n + fr), py(data[n] + (data[n + 1] - data[n]) * fr)))
+    ctx.new_path(); ctx.move_to(pts[0][0], y1)
+    for p_ in pts: ctx.line_to(*p_)
+    ctx.line_to(pts[-1][0], y1); ctx.close_path(); setc(ctx, col, 0.12 * a); ctx.fill()
+    for i in range(len(pts) - 1):
+        seg(ctx, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], col, a, 7)
+    glow(ctx, pts[-1][0], pts[-1][1], 46, col, 0.5 * a); circle(ctx, pts[-1][0], pts[-1][1], 11, col, a)
+    return pts[-1]
+
+
+def paper(ctx, x, y, w, h, a=1.0, rot=0.0, col='#f2f0ea'):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot)
+    rrect(ctx, -w / 2, -h / 2, w, h, 4); setc(ctx, col, a); ctx.fill()
+    ctx.restore()
+
+
+def arrow(ctx, x1, y1, x2, y2, col, a=1.0, w=6, p=1.0, head=18):
+    if a <= 0 or p <= 0: return
+    x2, y2 = lerp(x1, x2, p), lerp(y1, y2, p)
+    seg(ctx, x1, y1, x2, y2, col, a, w)
+    an = math.atan2(y2 - y1, x2 - x1)
+    for s_ in (-1, 1):
+        seg(ctx, x2, y2, x2 - math.cos(an + s_ * 0.5) * head, y2 - math.sin(an + s_ * 0.5) * head, col, a, w)
