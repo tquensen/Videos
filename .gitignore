@@ -1,0 +1,7 @@
+*.mp4
+*.wav
+*.png
+scenes/
+stills/
+list.txt
+__pycache__/
