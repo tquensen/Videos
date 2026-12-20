@@ -7,3 +7,4 @@ list.txt
 __pycache__/
 .env*
 work/
+models/
