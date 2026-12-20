@@ -37,7 +37,11 @@ Nur der Ton geändert? Dann nicht neu rendern, sondern die Tonspur mit `-c:v cop
 
 ### Was dem Nutzer gefällt
 - Sehr professioneller YouTube-Look, jede Szene mit eigener, individueller Animation statt Text-Folien.
-- Klangfläche je Kapitel plus passende Geräusche zu den Bildereignissen (ElevenLabs Sound Effects).
+- Klangfläche je Kapitel plus passende Geräusche zu den Bildereignissen (ElevenLabs Sound Effects) –
+  aber **subtil**: Effekte und Whooshes dürfen die Stimme nie überdecken. Erste Fassung (Effekt-Spitzen etwa auf
+  Sprachpegel, Whoosh-Spitzen 10 dB darüber) war deutlich zu laut, v. a. Glitch/Rauschen, Papier, Kreide.
+  Jetzt: Effekt-Spitzen etwa auf Sprach-RMS, Effekt-RMS ~22 dB unter der Stimme, unter Sprache zusätzlich −60 %.
+- Sprechtext auf natürliche Formulierungen prüfen (z. B. „Hamsterkäufe sind nicht nötig“ statt „kaufen Sie keine Vorräte“).
 - Diagramme mit Zahlen immer als „(fiktiv)“ kennzeichnen, keine echten Marken.
 
 ### Stolpersteine
