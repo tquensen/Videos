@@ -49,7 +49,7 @@ Gefährlich wird es beim Notruf. Die Leitstellen erreichen nur noch einzelne Anr
 
 ## [11] TAG 0 · 15:00 · Die Regierung spricht über Radio
 
-Fünfzehn Uhr. Im Radio wird das Programm unterbrochen, die Regierung meldet sich. Die Ursache sei noch unklar, man arbeite mit Hochdruck an einer Lösung. Und dann der Satz, der vielen im Gedächtnis bleibt: Bitte bleiben Sie ruhig, und kaufen Sie keine Vorräte.
+Fünfzehn Uhr. Im Radio wird das Programm unterbrochen, die Regierung meldet sich. Die Ursache sei noch unklar, man arbeite mit Hochdruck an einer Lösung. Und dann der Satz, der vielen im Gedächtnis bleibt: Bitte bleiben Sie ruhig. Hamsterkäufe sind nicht nötig.
 
 ## [12] TAG 0 · 20:00 · Der erste Abend
 

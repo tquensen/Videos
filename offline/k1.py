@@ -697,10 +697,10 @@ def s011(ctx, t, c):
         panel(ctx, 40, 560, 1040, 230, 22, '#e8edf3', None, qa)
         rrect(ctx, 40, 560, 22, 230, 11); setc(ctx, AMBER, qa); ctx.fill()
         text(ctx, 'Regierungssprecher, 15:04 Uhr', 170, 772, 22, '#6b7585', qa, bold=True)
-        l1, l2 = '„Bitte bleiben Sie ruhig –', 'und kaufen Sie keine Vorräte.“'
-        t1 = c('ruhig', end=True); t2 = c('vorräte', end=True)
+        l1, l2 = '„Bitte bleiben Sie ruhig.', 'Hamsterkäufe sind nicht nötig.“'
+        t1 = c('ruhig', end=True); t2 = c('nötig', end=True)
         text(ctx, typed(l1, clamp((t - tb) / max(0.3, t1 - tb))), 150, 645, 50, '#10131a', qa, bold=True)
-        text(ctx, typed(l2, clamp((t - c('und', 1)) / max(0.3, t2 - c('und', 1)))), 170, 715, 50, '#10131a', qa, bold=True)
+        text(ctx, typed(l2, clamp((t - c('hamsterkäufe')) / max(0.3, t2 - c('hamsterkäufe')))), 170, 715, 50, '#10131a', qa, bold=True)
 
 
 # ------------------------------------------------------------ 12 Der erste Abend

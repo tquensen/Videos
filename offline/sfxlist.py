@@ -1,8 +1,9 @@
 """Geräusche zu Bildereignissen: (Abschnitt, Stichwort[, Vorkommen], Versatz s, Geräusch, Lautstärke)."""
-G = {'pop': 0.16, 'ok': 0.2, 'error': 0.2, 'stamp': 0.38, 'murmur': 0.13, 'train': 0.16, 'crowd': 0.16,
-     'siren': 0.12, 'engine': 0.15, 'heartbeat': 0.3, 'swoosh_dn': 0.22, 'riser': 0.16, 'glitch': 0.2,
-     'tick': 0.14, 'news': 0.16, 'radio': 0.14}
-DEF = 0.24
+G = {'pop': 0.06, 'ok': 0.06, 'error': 0.045, 'stamp': 0.12, 'murmur': 0.04, 'train': 0.06, 'crowd': 0.06,
+     'siren': 0.04, 'engine': 0.05, 'heartbeat': 0.10, 'swoosh_dn': 0.06, 'riser': 0.05, 'glitch': 0.035,
+     'tick': 0.05, 'news': 0.06, 'radio': 0.035, 'paper': 0.04, 'chalk': 0.03, 'typewriter': 0.05, 'keys': 0.04,
+     'ice': 0.04, 'page': 0.045}
+DEF = 0.07
 
 EV = [
     (0, 'weg', 0, 'glitch'),

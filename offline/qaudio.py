@@ -7,6 +7,7 @@ import numpy as np
 import quer
 
 SR = 44100
+STEMS = {}
 HERE = quer.HERE
 LOOP = 32.0                                   # Länge eines Klangflächen-Loops (s)
 
@@ -133,15 +134,15 @@ def build():
         if i == 0: continue
         T = quer.START[i]
         if sc['kind'] == 'chapter':
-            w = whoosh(1.4, True, i) * 0.22; s = int(SR * (T - 1.0))
+            w = whoosh(1.4, True, i) * 0.08; s = int(SR * (T - 1.0))
             sfx[s:s + len(w), 0] += w; sfx[s:s + len(w), 1] += w
-            bm = boom() * 0.35; s = int(SR * T)
+            bm = boom() * 0.22; s = int(SR * T)
             sfx[s:s + len(bm)] += bm[:, None]
         else:
-            w = whoosh(0.8, i % 2 == 0, i) * 0.08; s = int(SR * (T - 0.45))
+            w = whoosh(0.8, i % 2 == 0, i) * 0.025; s = int(SR * (T - 0.45))
             sfx[s:s + len(w), 0] += w * (0.8 if i % 2 else 1.0); sfx[s:s + len(w), 1] += w * (1.0 if i % 2 else 0.8)
     for i, word in ((0, 'weg'), (23, 'ende')):
-        bm = boom(3.0) * 0.4; s = int(SR * (quer.START[i] + quer.CUES[i](word)))
+        bm = boom(3.0) * 0.25; s = int(SR * (quer.START[i] + quer.CUES[i](word)))
         sfx[s:s + len(bm)] += bm[:, None]
     # Ereignis-Geräusche (ElevenLabs-Bibliothek in sfx/, Liste in sfxlist.py), leicht unter der Stimme abgesenkt
     import sfxlist
@@ -160,7 +161,8 @@ def build():
         s = max(0, int(SR * (quer.START[i] + quer.CUES[i](word) + off)))
         n = min(len(x), N - s)
         ev[s:s + n, 0] += x[:n, 0] * (1 - pan); ev[s:s + n, 1] += x[:n, 1] * (1 + pan)
-    ev *= (1 - 0.3 * sm)[:, None]
+    ev *= (1 - 0.6 * sm)[:, None]
+    STEMS.update(voice=voice, music=music, sfx=sfx, ev=ev)
     mix = voice * 1.0 + music + sfx + ev
     mix *= 0.89 / np.abs(mix).max()
     return mix.astype(np.float32)
