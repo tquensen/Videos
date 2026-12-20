@@ -208,3 +208,9 @@ def arrow(ctx, x1, y1, x2, y2, col, a=1.0, w=6, p=1.0, head=18):
     an = math.atan2(y2 - y1, x2 - x1)
     for s_ in (-1, 1):
         seg(ctx, x2, y2, x2 - math.cos(an + s_ * 0.5) * head, y2 - math.sin(an + s_ * 0.5) * head, col, a, w)
+
+
+# Schutz: Skalierung 0 (z. B. pop() im ersten Bild) macht die Cairo-Matrix ungültig
+_cairo_scale = cairo.Context.scale
+cairo.Context.scale = lambda self, sx, sy=None: _cairo_scale(self, sx if abs(sx) > 1e-4 else 1e-4,
+                                                            (sx if sy is None else sy) if abs(sx if sy is None else sy) > 1e-4 else 1e-4)

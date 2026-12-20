@@ -143,7 +143,25 @@ def build():
     for i, word in ((0, 'weg'), (23, 'ende')):
         bm = boom(3.0) * 0.4; s = int(SR * (quer.START[i] + quer.CUES[i](word)))
         sfx[s:s + len(bm)] += bm[:, None]
-    mix = voice * 1.0 + music + sfx
+    # Ereignis-Geräusche (ElevenLabs-Bibliothek in sfx/, Liste in sfxlist.py), leicht unter der Stimme abgesenkt
+    import sfxlist
+    lib = {}
+    ev = np.zeros((N, 2))
+    for k, e in enumerate(sfxlist.EV):
+        i, word, off, name = e
+        if name not in lib:
+            x = load_mp3(os.path.join(HERE, 'sfx', name + '.mp3'))
+            x /= np.abs(x).max() + 1e-9
+            fo = min(len(x), int(SR * 0.08))
+            x[-fo:] *= np.linspace(1, 0, fo)[:, None]
+            lib[name] = x
+        x = lib[name] * sfxlist.G.get(name, sfxlist.DEF)
+        pan = 0.15 * ((k * 7) % 5 - 2) / 2
+        s = max(0, int(SR * (quer.START[i] + quer.CUES[i](word) + off)))
+        n = min(len(x), N - s)
+        ev[s:s + n, 0] += x[:n, 0] * (1 - pan); ev[s:s + n, 1] += x[:n, 1] * (1 + pan)
+    ev *= (1 - 0.3 * sm)[:, None]
+    mix = voice * 1.0 + music + sfx + ev
     mix *= 0.89 / np.abs(mix).max()
     return mix.astype(np.float32)
 
